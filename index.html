@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BudgetBuddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+    <div class="login-card">
+        <h1>BudgetBuddy</h1>
+        <p>School Event Finance System</p>
+
+        <input id="loginUsername" placeholder="Username">
+        <input id="loginPassword" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <button class="create-btn" onclick="createAccount()">Create Account</button>
+
+        <p id="loginMessage"></p>
+    </div>
+</div>
+
+<div class="app" id="appPage" style="display:none;">
+
+    <div class="sidebar">
+        <h2>BudgetBuddy</h2>
+        <p>School Event Planner</p>
+
+        <h3>Add Event</h3>
+        <input id="eventName" placeholder="Event Name">
+        <input id="income" placeholder="Income" type="number">
+        <input id="expense" placeholder="Expense" type="number">
+        <input id="planned" placeholder="Planned Budget" type="number">
+
+        <button onclick="addEvent()">Add Event</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main">
+        <h1>Dashboard</h1>
+        <h2 id="welcomeText">👋 Welcome</h2>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Income</p>
+                <h2 id="totalIncome">$0</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpense">$0</h2>
+            </div>
+
+            <div class="card">
+                <p>Balance</p>
+                <h2 id="balance">$0</h2>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Event Records</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Income</th>
+                            <th>Expense</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="panel chart-panel">
+                <h3>Income vs Expenses</h3>
+
+                <canvas id="pieChart" width="260" height="260"></canvas>
+
+                <div class="legend">
+                    <span><b class="income-dot"></b>Income</span>
+                    <span><b class="expense-dot"></b>Expenses</span>
+                </div>
+            </div>
+        </div>
+
+        <p id="summary">Add an event to generate a financial summary.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
